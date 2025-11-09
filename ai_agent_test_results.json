@@ -1,0 +1,122 @@
+{
+  "test_date": "2025-09-22T00:45:24.187233",
+  "base_url": "http://localhost:8000",
+  "total_tests": 10,
+  "passed_tests": 3,
+  "failed_tests": 7,
+  "created_resources": {
+    "file_id": null,
+    "knowledge_base_id": null,
+    "assistant_id": null
+  },
+  "detailed_results": [
+    {
+      "test_name": "根路径访问",
+      "method": "GET",
+      "endpoint": "/",
+      "status_code": 200,
+      "success": true,
+      "timestamp": "2025-09-22T00:45:24.104676",
+      "response_data": {
+        "message": "AI Agent Core Service",
+        "version": "1.0.0",
+        "status": "running",
+        "docs": "/docs"
+      },
+      "error": null
+    },
+    {
+      "test_name": "健康检查",
+      "method": "GET",
+      "endpoint": "/health",
+      "status_code": 200,
+      "success": true,
+      "timestamp": "2025-09-22T00:45:24.106581",
+      "response_data": {
+        "status": "healthy",
+        "service": "ai-agent-core"
+      },
+      "error": null
+    },
+    {
+      "test_name": "API文档",
+      "method": "GET",
+      "endpoint": "/docs",
+      "status_code": 200,
+      "success": true,
+      "timestamp": "2025-09-22T00:45:24.110421",
+      "response_data": "\n    <!DOCTYPE html>\n    <html>\n    <head>\n    <link type=\"text/css\" rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css\">\n    <link rel=\"shortcut icon\" href=\"https://fastapi.tiangolo.com/img/favicon.png\">\n    <title>AI Agent Core - Swagger UI</title>\n    </head>\n    <body>\n    <div id=\"swagger-ui\">\n    </div>\n    <script src=\"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js\"></script>\n    <!-- `SwaggerUIBundle` is now available on the page -->\n    <script>\n    const ui = SwaggerUIBundle({\n        url: '/openapi.json',\n    \"dom_id\": \"#swagger-ui\",\n\"layout\": \"BaseLayout\",\n\"deepLinking\": true,\n\"showExtensions\": true,\n\"showCommonExtensions\": true,\noauth2RedirectUrl: window.location.origin + '/docs/oauth2-redirect',\n    presets: [\n        SwaggerUIBundle.presets.apis,\n        SwaggerUIBundle.SwaggerUIStandalonePreset\n        ],\n    })\n    </script>\n    </body>\n    </html>\n    ",
+      "error": null
+    },
+    {
+      "test_name": "上传测试文件",
+      "method": "POST",
+      "endpoint": "/api/v1/files/upload",
+      "status_code": 500,
+      "success": false,
+      "timestamp": "2025-09-22T00:45:24.149925",
+      "response_data": null,
+      "error": "Expected 200, got 500. Response: {'detail': \"文件上传失败: Could not determine join condition between parent/child tables on relationship AIAssistant.batch_queries - there are no foreign keys linking these tables.  Ensure that referencing columns are associated with a ForeignKey or ForeignKeyConstraint, or specify a 'primaryjoin' expression.\"}"
+    },
+    {
+      "test_name": "获取文件列表",
+      "method": "GET",
+      "endpoint": "/api/v1/files/",
+      "status_code": 500,
+      "success": false,
+      "timestamp": "2025-09-22T00:45:24.156968",
+      "response_data": null,
+      "error": "Expected 200, got 500. Response: Internal Server Error"
+    },
+    {
+      "test_name": "创建知识库",
+      "method": "POST",
+      "endpoint": "/api/v1/knowledge/",
+      "status_code": 0,
+      "success": false,
+      "timestamp": "2025-09-22T00:45:24.174833",
+      "response_data": null,
+      "error": "('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))"
+    },
+    {
+      "test_name": "获取知识库列表",
+      "method": "GET",
+      "endpoint": "/api/v1/knowledge/",
+      "status_code": 500,
+      "success": false,
+      "timestamp": "2025-09-22T00:45:24.178257",
+      "response_data": null,
+      "error": "Expected 200, got 500. Response: Internal Server Error"
+    },
+    {
+      "test_name": "创建AI助手",
+      "method": "POST",
+      "endpoint": "/api/v1/assistants/",
+      "status_code": 0,
+      "success": false,
+      "timestamp": "2025-09-22T00:45:24.180068",
+      "response_data": null,
+      "error": "('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))"
+    },
+    {
+      "test_name": "获取AI助手列表",
+      "method": "GET",
+      "endpoint": "/api/v1/assistants/",
+      "status_code": 500,
+      "success": false,
+      "timestamp": "2025-09-22T00:45:24.184355",
+      "response_data": null,
+      "error": "Expected 200, got 500. Response: Internal Server Error"
+    },
+    {
+      "test_name": "简单问答",
+      "method": "POST",
+      "endpoint": "/api/v1/chat/simple",
+      "status_code": 0,
+      "success": false,
+      "timestamp": "2025-09-22T00:45:24.186854",
+      "response_data": null,
+      "error": "('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))"
+    }
+  ]
+}
